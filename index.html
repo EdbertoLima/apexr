@@ -50,9 +50,12 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-using-apexr" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Using apexr</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-using-apexr">
-<li><a class="dropdown-item" href="articles/par_sampl_calib.html">Parameter sampling and model calibration</a></li>
+<li><a class="dropdown-item" href="articles/outputs_and_plots.html">Reading and plotting APEX outputs</a></li>
+    <li><a class="dropdown-item" href="articles/preparing_inputs.html">Preparing APEX inputs</a></li>
+    <li><a class="dropdown-item" href="articles/par_sampl_calib.html">Parameter sampling and model calibration</a></li>
     <li><a class="dropdown-item" href="articles/par_sensitivity.html">Parameter sensitivity analysis</a></li>
     <li><a class="dropdown-item" href="articles/executables_daily_climate.html">APEX executables, daily outputs and climate runs</a></li>
+    <li><a class="dropdown-item" href="articles/developer_notes.html">Developer notes</a></li>
   </ul>
 </li>
 <li class="nav-item"><a class="nav-link" href="reference/index.html">Reference</a></li>
@@ -75,6 +78,8 @@
 <img src="logo.svg" class="logo" alt=""><h1 id="apexr-">apexr <a class="anchor" aria-label="anchor" href="#apexr-"></a>
 </h1>
 </div>
+<!-- badges: start -->
+
 <p>Set up, run and calibrate the <strong>APEX1501</strong> agro-ecosystem model (Agricultural Policy/Environmental eXtender) from R.</p>
 <ul>
 <li>Read and edit the fixed-width APEX input files (<code>APEXRUN</code>, <code>APEXCONT</code>, <code>PARM1501</code>, <code>SOILCOM</code>, <code>CROPCOM</code>, subarea, operation schedules, <code>.DLY</code> weather).</li>
@@ -161,7 +166,13 @@
 </li>
 <li>Turek, M.E., Pullens, J.W.M., Meurer, K.H.E., Moura Lima, E., Mehdi-Schulz, B. and Holzkämper, A. (2025). Pedotransfer functions versus model structure: what drives variance in agro-hydrological model results? <em>European Journal of Soil Science</em> 76(2): e70088. <a href="https://doi.org/10.1111/ejss.70088" class="external-link uri">https://doi.org/10.1111/ejss.70088</a>
 </li>
+<li>Holzkämper, A., et al. (2024). EJPSOIL-SoilX: Final Project Report. Zenodo. <a href="https://doi.org/10.5281/zenodo.14001119" class="external-link uri">https://doi.org/10.5281/zenodo.14001119</a>
+</li>
+<li>Böning, K. (2024). Impacts of “Conservation Agriculture” as a nature-based solution on hydrological processes and nitrate loss: Application of the APEX model in Flakkebjerg, DK. Master’s thesis, BOKU University, Vienna. <a href="http://permalink.obvsg.at/bok/AC17330816" class="external-link uri">http://permalink.obvsg.at/bok/AC17330816</a>
+</li>
 </ul>
+<p>The workflow behind apexr was first presented as: Lima, E.M., Böning, K., Arnillas, C.A. and Mehdi-Schulz, B. (2024). APEX R tool: an open-source R scripted workflow to prepare model inputs and execute APEX simulations in parallel. SWAT Conference, Lima, Peru.</p>
+<p>To cite apexr, run <code>citation("apexr")</code>.</p>
 </div>
 <div class="section level2">
 <h2 id="quick-start">Quick start<a class="anchor" aria-label="anchor" href="#quick-start"></a>
@@ -227,70 +238,9 @@
 </div>
 </div>
 <div class="section level2">
-<h2 id="package-layout">Package layout<a class="anchor" aria-label="anchor" href="#package-layout"></a>
+<h2 id="developer-notes">Developer notes<a class="anchor" aria-label="anchor" href="#developer-notes"></a>
 </h2>
-<table class="table">
-<colgroup>
-<col width="50%">
-<col width="50%">
-</colgroup>
-<thead><tr>
-<th>file</th>
-<th>content</th>
-</tr></thead>
-<tbody>
-<tr>
-<td><code>R/editor.R</code></td>
-<td>
-<code>apexr_editor</code> R6 class</td>
-</tr>
-<tr>
-<td><code>R/run.R</code></td>
-<td>run engine (parallel runs, climate projections, output collection)</td>
-</tr>
-<tr>
-<td>
-<code>R/read_files.R</code>, <code>R/write_files.R</code>, <code>R/read_helpers.R</code>
-</td>
-<td>fixed-width file I/O</td>
-</tr>
-<tr>
-<td>
-<code>R/structures.R</code>, <code>R/load_structure.R</code>
-</td>
-<td>APEX1501 file format definitions</td>
-</tr>
-<tr>
-<td>
-<code>R/parameters.R</code>, <code>R/sampling.R</code>, <code>R/helpers.R</code>
-</td>
-<td>parameter handling and sampling</td>
-</tr>
-<tr>
-<td><code>R/opsc_rules.R</code></td>
-<td>rule-based operation scheduling (experimental)</td>
-</tr>
-<tr>
-<td>
-<code>R/legacy_*.R</code>, <code>R/apex_tables.R</code>
-</td>
-<td>older readers and parameter tables</td>
-</tr>
-<tr>
-<td><code>inst/fortran/</code></td>
-<td>build script for a native gfortran build</td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="section level2">
-<h2 id="known-limitations">Known limitations<a class="anchor" aria-label="anchor" href="#known-limitations"></a>
-</h2>
-<ul>
-<li>Rule-based rewriting of operation schedules (<code>set_cc_projections(update_OPC = TRUE)</code>) stops on initial-crop operations: <code>schedule_init()</code> was never implemented.</li>
-<li>Climate-projection files are expected as tab-separated <code>YEAR JDAY TMIN TMAX PRCP SRAD</code>; years outside 1981-2090 are dropped.</li>
-<li>Function and argument names follow the original code base (mixed styles).</li>
-</ul>
+<p>Package layout, known limitations and how to contribute: <a href="articles/developer_notes.html">Developer notes</a>.</p>
 </div>
 <div class="section level2">
 <h2 id="license">License<a class="anchor" aria-label="anchor" href="#license"></a>
@@ -324,11 +274,18 @@
 <div class="developers">
 <h2 data-toc-skip>Developers</h2>
 <ul class="list-unstyled">
-<li>Edberto Moura Lima <br><small class="roles"> Author, maintainer </small>   </li>
+<li>Edberto Moura Lima <br><small class="roles"> Author, maintainer </small> <a href="https://orcid.org/0000-0002-8447-8460" target="orcid.widget" aria-label="ORCID" class="external-link"><span class="fab fa-orcid orcid" aria-hidden="true"></span></a>  </li>
+<li><a href="authors.html">More about authors...</a></li>
 </ul>
 </div>
 
-
+<div class="dev-status">
+<h2 data-toc-skip>Dev status</h2>
+<ul class="list-unstyled">
+<li><a href="https://github.com/EdbertoLima/apexr/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/EdbertoLima/apexr/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a></li>
+<li><a href="https://edbertolima.github.io/apexr/"><img src="https://github.com/EdbertoLima/apexr/actions/workflows/pkgdown.yaml/badge.svg" alt="pkgdown"></a></li>
+</ul>
+</div>
 
   </aside>
 </div>

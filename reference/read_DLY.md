@@ -18,7 +18,7 @@ write_DLY(weather_df, file_name = NULL, dateformat = "%m-%d-%Y")
 - weather_df:
 
   Data frame with \`DATE\`, \`SRAD\`, \`TMAX\`, \`TMIN\`, \`PRCP\` (and
-  optionally \`RHUM\`, \`WSPD\`).
+  optionally \`RHUM\`, \`WIND\`).
 
 - file_name:
 

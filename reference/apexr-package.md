@@ -29,6 +29,8 @@ See \[apex_command()\]. A native macOS/Linux build can be made with
 
 Useful links:
 
+- <https://edbertolima.github.io/apexr/>
+
 - <https://github.com/EdbertoLima/apexr>
 
 - Report bugs at <https://github.com/EdbertoLima/apexr/issues>
@@ -36,7 +38,11 @@ Useful links:
 ## Author
 
 **Maintainer**: Edberto Moura Lima <edberto.moura@gmail.com>
+([ORCID](https://orcid.org/0000-0002-8447-8460)) (affiliation: BAW
+Research, Petzenkirchen, Austria)
 
 Authors:
 
 - Edberto Moura Lima <edberto.moura@gmail.com>
+  ([ORCID](https://orcid.org/0000-0002-8447-8460)) (affiliation: BAW
+  Research, Petzenkirchen, Austria)

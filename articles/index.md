@@ -22,9 +22,18 @@ model skill.
 Sampling, sensitivity analysis, executables, daily outputs and climate
 runs.
 
+- [Reading and plotting APEX
+  outputs](https://edbertolima.github.io/apexr/articles/outputs_and_plots.md):
+- [Preparing APEX
+  inputs](https://edbertolima.github.io/apexr/articles/preparing_inputs.md):
 - [Parameter sampling and model
   calibration](https://edbertolima.github.io/apexr/articles/par_sampl_calib.md):
 - [Parameter sensitivity
   analysis](https://edbertolima.github.io/apexr/articles/par_sensitivity.md):
 - [APEX executables, daily outputs and climate
   runs](https://edbertolima.github.io/apexr/articles/executables_daily_climate.md):
+
+### For developers
+
+- [Developer
+  notes](https://edbertolima.github.io/apexr/articles/developer_notes.md):

@@ -24,9 +24,12 @@
   </ul></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-using-apexr" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Using apexr</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-using-apexr"><li><a class="dropdown-item" href="../articles/par_sampl_calib.html">Parameter sampling and model calibration</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-using-apexr"><li><a class="dropdown-item" href="../articles/outputs_and_plots.html">Reading and plotting APEX outputs</a></li>
+    <li><a class="dropdown-item" href="../articles/preparing_inputs.html">Preparing APEX inputs</a></li>
+    <li><a class="dropdown-item" href="../articles/par_sampl_calib.html">Parameter sampling and model calibration</a></li>
     <li><a class="dropdown-item" href="../articles/par_sensitivity.html">Parameter sensitivity analysis</a></li>
     <li><a class="dropdown-item" href="../articles/executables_daily_climate.html">APEX executables, daily outputs and climate runs</a></li>
+    <li><a class="dropdown-item" href="../articles/developer_notes.html">Developer notes</a></li>
   </ul></li>
 <li class="active nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
@@ -99,7 +102,7 @@
       </dl></div><div class="section level2">
       <h2 id="reading-outputs">Reading outputs<a class="anchor" aria-label="anchor" href="#reading-outputs"></a></h2>
 
-      <div class="section-desc"><p>Annual crop yields, soil carbon and nitrogen by layer, daily soil water and temperature.</p></div>
+      <div class="section-desc"><p>Annual crop yields, soil carbon and nitrogen by layer, mass balances, daily crop state, stress, soil water and temperature.</p></div>
 
       <dl></dl></div><div class="section level2">
 
@@ -129,6 +132,20 @@
 
         <dt>
 
+          <code><a href="read_balance.html">read_balance()</a></code>
+
+        </dt>
+        <dd>Read the water, N, C and P balances of an APEX `.OUT` file</dd>
+
+        <dt>
+
+          <code><a href="read_sad.html">read_sad()</a></code>
+
+        </dt>
+        <dd>Read the daily subarea output of APEX (`.SAD`)</dd>
+
+        <dt>
+
           <code><a href="read_dhs.html">read_dhs()</a></code>
 
         </dt>
@@ -147,6 +164,94 @@
 
         </dt>
         <dd>APEX parameter definition tables</dd>
+      </dl></div><div class="section level2">
+      <h2 id="plotting">Plotting<a class="anchor" aria-label="anchor" href="#plotting"></a></h2>
+
+      <div class="section-desc"><p>ggplot2 figures of balances, stress, yields and calibration results.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="plot_balance.html">plot_balance()</a></code>
+
+        </dt>
+        <dd>Plot an APEX mass balance as input and output bars</dd>
+
+        <dt>
+
+          <code><a href="plot_stress.html">plot_stress()</a></code>
+
+        </dt>
+        <dd>Plot daily crop stress factors with the growing seasons</dd>
+
+        <dt>
+
+          <code><a href="plot_yields.html">plot_yields()</a></code>
+
+        </dt>
+        <dd>Plot simulated against observed crop yields</dd>
+
+        <dt>
+
+          <code><a href="plot_pareto.html">plot_pareto()</a></code>
+
+        </dt>
+        <dd>Plot two objectives of a calibration with the Pareto front</dd>
+
+        <dt>
+
+          <code><a href="plot_dotty.html">plot_dotty()</a></code>
+
+        </dt>
+        <dd>Dotty plots: objective against parameter values</dd>
+
+        <dt>
+
+          <code><a href="apexr_theme.html">apexr_theme()</a></code>
+
+        </dt>
+        <dd>ggplot2 theme used by the apexr plotting functions</dd>
+      </dl></div><div class="section level2">
+      <h2 id="inputs-and-calibration-helpers">Inputs and calibration helpers<a class="anchor" aria-label="anchor" href="#inputs-and-calibration-helpers"></a></h2>
+
+      <div class="section-desc"><p>Soil matrices per plot, operation-schedule lines, heat units for planting operations, Pareto front of multi-objective calibrations.</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="soil_matrix.html">soil_matrix()</a></code> <code><a href="soil_matrix.html">soil_profile()</a></code>
+
+        </dt>
+        <dd>Build a soil parameter matrix from measured layer values (and back)</dd>
+
+        <dt>
+
+          <code><a href="format_opc_line.html">format_opc_line()</a></code>
+
+        </dt>
+        <dd>Format one operation line of an APEX `.OPC` schedule</dd>
+
+        <dt>
+
+          <code><a href="compute_phu.html">compute_phu()</a></code> <code><a href="compute_phu.html">check_phu()</a></code>
+
+        </dt>
+        <dd>Heat units for APEX planting operations</dd>
+
+        <dt>
+
+          <code><a href="pareto_front.html">pareto_front()</a></code> <code><a href="pareto_front.html">compromise_set()</a></code>
+
+        </dt>
+        <dd>Pareto front of a multi-objective calibration</dd>
       </dl></div><div class="section level2">
       <h2 id="model-evaluation">Model evaluation<a class="anchor" aria-label="anchor" href="#model-evaluation"></a></h2>
 

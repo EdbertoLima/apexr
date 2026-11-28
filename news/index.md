@@ -2,6 +2,37 @@
 
 ## apexr 0.1.1 (development)
 
+- New readers and plots:
+  [`read_balance()`](https://edbertolima.github.io/apexr/reference/read_balance.md) +
+  [`plot_balance()`](https://edbertolima.github.io/apexr/reference/plot_balance.md)
+  (water, N, C, P balances of `.OUT`),
+  [`read_sad()`](https://edbertolima.github.io/apexr/reference/read_sad.md) +
+  [`plot_stress()`](https://edbertolima.github.io/apexr/reference/plot_stress.md)
+  (daily crop stress),
+  [`plot_yields()`](https://edbertolima.github.io/apexr/reference/plot_yields.md),
+  [`pareto_front()`](https://edbertolima.github.io/apexr/reference/pareto_front.md),
+  [`compromise_set()`](https://edbertolima.github.io/apexr/reference/pareto_front.md),
+  [`plot_pareto()`](https://edbertolima.github.io/apexr/reference/plot_pareto.md),
+  [`plot_dotty()`](https://edbertolima.github.io/apexr/reference/plot_dotty.md),
+  [`apexr_theme()`](https://edbertolima.github.io/apexr/reference/apexr_theme.md);
+  heat units with
+  [`compute_phu()`](https://edbertolima.github.io/apexr/reference/compute_phu.md)
+  and
+  [`check_phu()`](https://edbertolima.github.io/apexr/reference/compute_phu.md).
+  ggplot2 is now imported.
+- [`read_DLY()`](https://edbertolima.github.io/apexr/reference/read_DLY.md)
+  now names humidity and wind `RHUM` and `WIND` (were `RH`, `WSPD`), as
+  [`write_DLY()`](https://edbertolima.github.io/apexr/reference/read_DLY.md)
+  expects.
+- New input helpers:
+  [`soil_matrix()`](https://edbertolima.github.io/apexr/reference/soil_matrix.md)
+  /
+  [`soil_profile()`](https://edbertolima.github.io/apexr/reference/soil_matrix.md)
+  (per-plot soil values as SOILCOM changes) and
+  [`format_opc_line()`](https://edbertolima.github.io/apexr/reference/format_opc_line.md)
+  (one fixed-width `.OPC` operation line).
+- Fix: `RunAPEX()` failed for a single run without a parameter sample
+  (`ncol(NULL)` in `if()`).
 - The gfortran patch is no longer distributed (it quotes APEX source
   lines); `build_apex.sh` takes a patch path as optional third argument
   or `APEX_PATCH`.

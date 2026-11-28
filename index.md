@@ -142,6 +142,19 @@ for which apexr was developed:
   versus model structure: what drives variance in agro-hydrological
   model results? *European Journal of Soil Science* 76(2): e70088.
   <https://doi.org/10.1111/ejss.70088>
+- Holzkämper, A., et al. (2024). EJPSOIL-SoilX: Final Project Report.
+  Zenodo. <https://doi.org/10.5281/zenodo.14001119>
+- Böning, K. (2024). Impacts of “Conservation Agriculture” as a
+  nature-based solution on hydrological processes and nitrate loss:
+  Application of the APEX model in Flakkebjerg, DK. Master’s thesis,
+  BOKU University, Vienna. <http://permalink.obvsg.at/bok/AC17330816>
+
+The workflow behind apexr was first presented as: Lima, E.M., Böning,
+K., Arnillas, C.A. and Mehdi-Schulz, B. (2024). APEX R tool: an
+open-source R scripted workflow to prepare model inputs and execute APEX
+simulations in parallel. SWAT Conference, Lima, Peru.
+
+To cite apexr, run `citation("apexr")`.
 
 ## Quick start
 
@@ -186,28 +199,10 @@ soil profiles of several plots), build the full table, pass it through
 [`format_apex_parameter()`](https://edbertolima.github.io/apexr/reference/format_apex_parameter.md)
 and load it with `set_samples(apex, PARMS, blocks = ...)`.
 
-## Package layout
+## Developer notes
 
-| file | content |
-|----|----|
-| `R/editor.R` | `apexr_editor` R6 class |
-| `R/run.R` | run engine (parallel runs, climate projections, output collection) |
-| `R/read_files.R`, `R/write_files.R`, `R/read_helpers.R` | fixed-width file I/O |
-| `R/structures.R`, `R/load_structure.R` | APEX1501 file format definitions |
-| `R/parameters.R`, `R/sampling.R`, `R/helpers.R` | parameter handling and sampling |
-| `R/opsc_rules.R` | rule-based operation scheduling (experimental) |
-| `R/legacy_*.R`, `R/apex_tables.R` | older readers and parameter tables |
-| `inst/fortran/` | build script for a native gfortran build |
-
-## Known limitations
-
-- Rule-based rewriting of operation schedules
-  (`set_cc_projections(update_OPC = TRUE)`) stops on initial-crop
-  operations: `schedule_init()` was never implemented.
-- Climate-projection files are expected as tab-separated
-  `YEAR JDAY TMIN TMAX PRCP SRAD`; years outside 1981-2090 are dropped.
-- Function and argument names follow the original code base (mixed
-  styles).
+Package layout, known limitations and how to contribute: [Developer
+notes](https://edbertolima.github.io/apexr/articles/developer_notes.md).
 
 ## License
 

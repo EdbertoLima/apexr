@@ -23,8 +23,8 @@ Column syntax for parameter changes and value ranges.
 
 ## Reading outputs
 
-Annual crop yields, soil carbon and nitrogen by layer, daily soil water
-and temperature.
+Annual crop yields, soil carbon and nitrogen by layer, mass balances,
+daily crop state, stress, soil water and temperature.
 
 - [`read_acy()`](https://edbertolima.github.io/apexr/reference/read_acy.md)
   : Read an APEX annual crop file (\`.ACY\`)
@@ -33,6 +33,10 @@ and temperature.
 - [`soc_by_depth()`](https://edbertolima.github.io/apexr/reference/soc_by_depth.md)
   : Organic-carbon concentration (%) of depth intervals from an \`.ACN\`
   table
+- [`read_balance()`](https://edbertolima.github.io/apexr/reference/read_balance.md)
+  : Read the water, N, C and P balances of an APEX \`.OUT\` file
+- [`read_sad()`](https://edbertolima.github.io/apexr/reference/read_sad.md)
+  : Read the daily subarea output of APEX (\`.SAD\`)
 - [`read_dhs()`](https://edbertolima.github.io/apexr/reference/read_dhs.md)
   : Read an APEX daily soil hydrology file (\`.DHS\`)
 - [`run_index()`](https://edbertolima.github.io/apexr/reference/run_index.md)
@@ -40,6 +44,40 @@ and temperature.
   TRUE)\`
 - [`getApexTables()`](https://edbertolima.github.io/apexr/reference/getApexTables.md)
   : APEX parameter definition tables
+
+## Plotting
+
+ggplot2 figures of balances, stress, yields and calibration results.
+
+- [`plot_balance()`](https://edbertolima.github.io/apexr/reference/plot_balance.md)
+  : Plot an APEX mass balance as input and output bars
+- [`plot_stress()`](https://edbertolima.github.io/apexr/reference/plot_stress.md)
+  : Plot daily crop stress factors with the growing seasons
+- [`plot_yields()`](https://edbertolima.github.io/apexr/reference/plot_yields.md)
+  : Plot simulated against observed crop yields
+- [`plot_pareto()`](https://edbertolima.github.io/apexr/reference/plot_pareto.md)
+  : Plot two objectives of a calibration with the Pareto front
+- [`plot_dotty()`](https://edbertolima.github.io/apexr/reference/plot_dotty.md)
+  : Dotty plots: objective against parameter values
+- [`apexr_theme()`](https://edbertolima.github.io/apexr/reference/apexr_theme.md)
+  : ggplot2 theme used by the apexr plotting functions
+
+## Inputs and calibration helpers
+
+Soil matrices per plot, operation-schedule lines, heat units for
+planting operations, Pareto front of multi-objective calibrations.
+
+- [`soil_matrix()`](https://edbertolima.github.io/apexr/reference/soil_matrix.md)
+  [`soil_profile()`](https://edbertolima.github.io/apexr/reference/soil_matrix.md)
+  : Build a soil parameter matrix from measured layer values (and back)
+- [`format_opc_line()`](https://edbertolima.github.io/apexr/reference/format_opc_line.md)
+  : Format one operation line of an APEX \`.OPC\` schedule
+- [`compute_phu()`](https://edbertolima.github.io/apexr/reference/compute_phu.md)
+  [`check_phu()`](https://edbertolima.github.io/apexr/reference/compute_phu.md)
+  : Heat units for APEX planting operations
+- [`pareto_front()`](https://edbertolima.github.io/apexr/reference/pareto_front.md)
+  [`compromise_set()`](https://edbertolima.github.io/apexr/reference/pareto_front.md)
+  : Pareto front of a multi-objective calibration
 
 ## Model evaluation
 
