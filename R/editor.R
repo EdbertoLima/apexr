@@ -306,7 +306,7 @@ apexr_editor <- R6Class("APEXR",
                                       
                                       update_APEXCONT  = function(NBYR = NULL, IYR = NULL, NGN = NULL, IET = NULL, 
                                                                   IPRK = NULL, IDNT = NULL, ISW = NULL, SATO = NULL,
-                                                                  IKAT = NULL, IPAT = NULL, force = TRUE){
+                                                                  IKAT = NULL, IPAT = NULL, ..., force = TRUE){
                                         params <- list(
                                           NBYR = NBYR,
                                           IYR = IYR,
@@ -319,6 +319,13 @@ apexr_editor <- R6Class("APEXR",
                                           IKAT = IKAT,
                                           IPAT = IPAT
                                         )
+                                        # any other APEXCONT variable by name, e.g. ICO2 = 2
+                                        extra <- list(...)
+                                        if (length(extra)) {
+                                          bad <- setdiff(names(extra), self$APEXInput$APEXCONT$Parameter)
+                                          if (length(bad) || any(!nzchar(names(extra)))) stop("unknown APEXCONT variable(s): ", paste(bad, collapse = ", "), call. = FALSE)
+                                          params <- c(params, extra)
+                                        }
                                         
                                         for (param in names(params)) {
                                           if (!is.null(params[[param]])) {
@@ -607,11 +614,15 @@ apexr_editor <- R6Class("APEXR",
                                       
                                       set_cc_projections = function(ccfile = NULL,
                                                                     update_OPC = FALSE,
-                                                                    mgtrulefile = NULL){
+                                                                    mgtrulefile = NULL,
+                                                                    co2 = NULL){
 
-                                        
+                                        # co2: optional data frame, first column year, then one column of annual CO2 (ppm) per
+                                        # scenario; a run uses the column whose name occurs in its projection file name
+                                        # (e.g. "ssp245"). Needs ICO2 = 2 in APEXCONT (CO2 read from the daily weather file).
+                                        self$cc_projections$co2 <- co2
                                         self$cc_projections$ccfile <- basename(ccfile)
-                                        self$cc_projections$OPC_rulefile <- basename(mgtrulefile)
+                                        self$cc_projections$OPC_rulefile <- if (is.null(mgtrulefile)) NULL else basename(mgtrulefile)
                                         self$cc_projections$update_OPC <- update_OPC
 
                                         file.copy(c(ccfile,mgtrulefile),

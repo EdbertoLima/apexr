@@ -6,6 +6,10 @@
 * `read_DLY()` now names humidity and wind `RHUM` and `WIND` (were `RH`, `WSPD`), as `write_DLY()` expects.
 * New input helpers: `soil_matrix()` / `soil_profile()` (per-plot soil values as SOILCOM changes) and
   `format_opc_line()` (one fixed-width `.OPC` operation line).
+* `set_cc_projections(co2 = )`: scenario CO2 (annual, one column per scenario matched to the projection file
+  name) written to the daily weather file for `ICO2 = 2`.
+* `update_APEXCONT()` accepts any other APEXCONT variable by name (e.g. `ICO2 = 2`).
+* Fix: `set_cc_projections()` failed without a management rule file.
 * Fix: `RunAPEX()` failed for a single run without a parameter sample (`ncol(NULL)` in `if()`).
 * The gfortran patch is no longer distributed (it quotes APEX source lines); `build_apex.sh` takes a patch
   path as optional third argument or `APEX_PATCH`.

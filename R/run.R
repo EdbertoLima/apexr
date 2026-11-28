@@ -300,6 +300,17 @@ while (thread_idx <= sampleSize[1]) {
         combined_data <- rbind(hist_date[, common_columns], df.cc[, common_columns]) |> 
                           select(YEAR,MONTH,DAY,SRAD,TMAX,TMIN,PRCP,DATE) |> 
                           arrange(DATE)
+        # optional scenario CO2 (ICO2 = 2): written to the CO2 column of the daily weather file; humidity and
+        # wind are not in the projections and are kept as zero placeholders (use NGN = 23 so APEX generates them)
+        if (!is.null(cc_projections$co2)) {
+          co2 <- as.data.frame(cc_projections$co2)
+          hit <- names(co2)[-1][vapply(names(co2)[-1], function(n) grepl(n, weatherFile$ccprojection, fixed = TRUE), logical(1))]
+          if (!length(hit)) stop("no CO2 column matches ", weatherFile$ccprojection, call. = FALSE)
+          combined_data$RHUM <- 0
+          combined_data$WIND <- 0
+          combined_data$CO2I <- co2[[hit[1]]][match(combined_data$YEAR, co2[[1]])]
+          if (anyNA(combined_data$CO2I)) stop("CO2 table does not cover all simulated years", call. = FALSE)
+        }
         
         
         write_DLY(combined_data, file_name = file.path(folder_path_project,DLY))

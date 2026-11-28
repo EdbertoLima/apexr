@@ -44,7 +44,8 @@
 #'   \item{`update_APEXRUN(ASTN, ISIT, IWPN, ISUB)`}{Run name, site, weather station, subarea.}
 #'   \item{`update_SUBAREA(INPS, IOPS, IWTH, LUNS, BFT)`}{Soil, operation schedule, weather
 #'     station, land use and BFT of the subarea.}
-#'   \item{`update_APEXCONT(NBYR, IYR, NGN, IET, IPRK, IDNT, ISW, SATO, IKAT, IPAT)`}{Run control.}
+#'   \item{`update_APEXCONT(NBYR, IYR, NGN, IET, IPRK, IDNT, ISW, SATO, IKAT, IPAT, ...)`}{Run control; any other
+#'     `APEXCONT.DAT` variable can be given by name, e.g. `ICO2 = 2`.}
 #'   \item{`update_PARM(parm.tbl)`}{Set PARM1501 values, e.g. `tibble(P23 = 0.0027)`.}
 #'   \item{`update_PRNT(output_ext, over_write_PRNT, save_output, ...)`}{Select output files.}
 #'   \item{`create_sample_matrices(params, gsa_method, ...)`}{Build a parameter sample.
