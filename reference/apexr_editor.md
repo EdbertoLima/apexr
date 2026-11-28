@@ -27,9 +27,10 @@ the model.
   subarea.
 
 - \`update_APEXCONT(NBYR, IYR, NGN, IET, IPRK, IDNT, ISW, SATO, IKAT,
-  IPAT)\`:
+  IPAT, ...)\`:
 
-  Run control.
+  Run control; any other \`APEXCONT.DAT\` variable can be given by name,
+  e.g. \`ICO2 = 2\`.
 
 - \`update_PARM(parm.tbl)\`:
 

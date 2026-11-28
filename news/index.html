@@ -53,6 +53,11 @@
 <li>
 <code><a href="../reference/read_DLY.html">read_DLY()</a></code> now names humidity and wind <code>RHUM</code> and <code>WIND</code> (were <code>RH</code>, <code>WSPD</code>), as <code><a href="../reference/read_DLY.html">write_DLY()</a></code> expects.</li>
 <li>New input helpers: <code><a href="../reference/soil_matrix.html">soil_matrix()</a></code> / <code><a href="../reference/soil_matrix.html">soil_profile()</a></code> (per-plot soil values as SOILCOM changes) and <code><a href="../reference/format_opc_line.html">format_opc_line()</a></code> (one fixed-width <code>.OPC</code> operation line).</li>
+<li>
+<code>set_cc_projections(co2 = )</code>: scenario CO2 (annual, one column per scenario matched to the projection file name) written to the daily weather file for <code>ICO2 = 2</code>.</li>
+<li>
+<code>update_APEXCONT()</code> accepts any other APEXCONT variable by name (e.g. <code>ICO2 = 2</code>).</li>
+<li>Fix: <code>set_cc_projections()</code> failed without a management rule file.</li>
 <li>Fix: <code>RunAPEX()</code> failed for a single run without a parameter sample (<code>ncol(NULL)</code> in <code>if()</code>).</li>
 <li>The gfortran patch is no longer distributed (it quotes APEX source lines); <code>build_apex.sh</code> takes a patch path as optional third argument or <code>APEX_PATCH</code>.</li>
 <li>Documentation website (pkgdown) with a Get started article, a Modelling guide (how APEX simulates crops, water and carbon; checking and calibrating an APEX project; benchmark efficiencies) and articles on sampling and calibration, sensitivity analysis, executables, daily outputs and climate runs. Built and published to GitHub Pages by <code>.github/workflows/pkgdown.yaml</code>.</li>

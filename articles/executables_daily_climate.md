@@ -105,11 +105,33 @@ head(dhs)   # date, layer, z_top, z_bottom, sw_mm, theta, tsoil
 Projected weather replaces the observed `.DLY` per run. Each file in the
 archive is tab-separated `YEAR JDAY TMIN TMAX PRCP SRAD`:
 
+Each run uses one file of the archive: pass the file names, one per run,
+as `cc` to
+[`set_samples()`](https://edbertolima.github.io/apexr/reference/set_samples.md).
+apexr joins each projection to the observed weather before it.
+
 ``` r
 
-apex$set_cc_projections(ccfile = "projections.zip")
-apex$RunAPEX(cc_projections = apex$cc_projections, save_outputs = TRUE, output_ext = "ACY")
+files <- unzip("projections.zip", list = TRUE)$Name           # e.g. HO.UKESM1-0-LL.ssp585.12.dat
+design <- tidyr::expand_grid(block = soil$block, file = files) |> dplyr::mutate(run_idx = dplyr::row_number())
+apex$set_cc_projections(ccfile = "projections.zip", co2 = co2)  # co2: year + one column per scenario (ppm)
+apex$update_APEXCONT(NBYR = 95, NGN = 23, ICO2 = 2)            # rain, temperature, radiation read; CO2 from the weather file
+set_samples(apex, PARMS, blocks = design, cc = design$file)
+apex$RunAPEX(cc_projections = apex$cc_projections, save_outputs = TRUE, output_ext = "ACY", timeout = 300)
 ```
+
+- **CO2.** With `co2 = data.frame(year, ssp245 = ..., ssp585 = ...)`,
+  each run takes the column whose name appears in its file name, and
+  apexr writes it to the CO2 column of the daily weather file. Set
+  `ICO2 = 2` so APEX reads it. Without it, CO2 stays constant
+  (`ICO2 = 0`), which understates CO2 fertilisation by
+  2090. 
+- **Humidity and wind** are usually not in the projections. Use
+  `NGN = 23` so APEX generates them. With the Hargreaves PET method they
+  do not affect evapotranspiration.
+- **Management.** The schedule must reach the last simulated year. For
+  long scenarios, repeat an observed rotation, shifting dates by a
+  multiple of 4 years so that leap days stay aligned.
 
 Years outside 1981–2090 are dropped.
 
