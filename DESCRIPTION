@@ -3,7 +3,9 @@ Type: Package
 Title: Set Up, Run and Calibrate the APEX Agro-Ecosystem Model from R
 Version: 0.1.1
 Authors@R: person("Edberto", "Moura Lima", email = "edberto.moura@gmail.com",
-                  role = c("aut", "cre"))
+                  role = c("aut", "cre"),
+                  comment = c(ORCID = "0000-0002-8447-8460",
+                              affiliation = "BAW Research, Petzenkirchen, Austria"))
 Description: R6 interface to the APEX1501 model (Agricultural Policy/Environmental
     eXtender). Reads and writes the fixed-width APEX input files, changes
     parameters (PARM1501, APEXCONT, SOILCOM, CROPCOM), builds Sobol, Morris and
@@ -30,6 +32,7 @@ Imports:
     parallel,
     parallelly,
     fs,
+    ggplot2,
     hydroGOF,
     sensitivity,
     sensobol,

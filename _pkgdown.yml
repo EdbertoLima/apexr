@@ -28,12 +28,18 @@ navbar:
     articles:
       text: Using apexr
       menu:
+      - text: Reading and plotting APEX outputs
+        href: articles/outputs_and_plots.html
+      - text: Preparing APEX inputs
+        href: articles/preparing_inputs.html
       - text: Parameter sampling and model calibration
         href: articles/par_sampl_calib.html
       - text: Parameter sensitivity analysis
         href: articles/par_sensitivity.html
       - text: APEX executables, daily outputs and climate runs
         href: articles/executables_daily_climate.html
+      - text: Developer notes
+        href: articles/developer_notes.html
     news:
       text: Changelog
       href: news/index.html
@@ -64,9 +70,15 @@ articles:
   desc: Sampling, sensitivity analysis, executables, daily outputs and climate runs.
   navbar: ~
   contents:
+  - outputs_and_plots
+  - preparing_inputs
   - par_sampl_calib
   - par_sensitivity
   - executables_daily_climate
+- title: For developers
+  navbar: ~
+  contents:
+  - developer_notes
 
 reference:
 - title: Setting up and running APEX
@@ -81,14 +93,32 @@ reference:
   - format_apex_parameter
   - extract_ranges
 - title: Reading outputs
-  desc: Annual crop yields, soil carbon and nitrogen by layer, daily soil water and temperature.
+  desc: Annual crop yields, soil carbon and nitrogen by layer, mass balances, daily crop state, stress, soil water and temperature.
   contents:
   - read_acy
   - read_acn
   - soc_by_depth
+  - read_balance
+  - read_sad
   - read_dhs
   - run_index
   - getApexTables
+- title: Plotting
+  desc: ggplot2 figures of balances, stress, yields and calibration results.
+  contents:
+  - plot_balance
+  - plot_stress
+  - plot_yields
+  - plot_pareto
+  - plot_dotty
+  - apexr_theme
+- title: Inputs and calibration helpers
+  desc: Soil matrices per plot, operation-schedule lines, heat units for planting operations, Pareto front of multi-objective calibrations.
+  contents:
+  - soil_matrix
+  - format_opc_line
+  - compute_phu
+  - pareto_front
 - title: Model evaluation
   contents:
   - benchmark_efficiency

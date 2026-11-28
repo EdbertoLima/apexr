@@ -673,6 +673,8 @@ apexr_editor <- R6Class("APEXR",
 
                                         join.apexdb(db_files, new_db_name)
 
+                                        # a single run without a parameter sample has no sample tables to store
+                                        if (is.null(self$globalInputs$sample_matrices)) return(invisible(NULL))
                                         inputs_db <- dbConnect(SQLite(), new_db_name)
                                         table_names <- dbListTables(inputs_db)
 

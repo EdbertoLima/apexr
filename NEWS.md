@@ -1,5 +1,12 @@
 # apexr 0.1.1 (development)
 
+* New readers and plots: `read_balance()` + `plot_balance()` (water, N, C, P balances of `.OUT`), `read_sad()` +
+  `plot_stress()` (daily crop stress), `plot_yields()`, `pareto_front()`, `compromise_set()`, `plot_pareto()`,
+  `plot_dotty()`, `apexr_theme()`; heat units with `compute_phu()` and `check_phu()`. ggplot2 is now imported.
+* `read_DLY()` now names humidity and wind `RHUM` and `WIND` (were `RH`, `WSPD`), as `write_DLY()` expects.
+* New input helpers: `soil_matrix()` / `soil_profile()` (per-plot soil values as SOILCOM changes) and
+  `format_opc_line()` (one fixed-width `.OPC` operation line).
+* Fix: `RunAPEX()` failed for a single run without a parameter sample (`ncol(NULL)` in `if()`).
 * The gfortran patch is no longer distributed (it quotes APEX source lines); `build_apex.sh` takes a patch
   path as optional third argument or `APEX_PATCH`.
 * Documentation website (pkgdown) with a Get started article, a Modelling guide (how APEX simulates crops,

@@ -4,7 +4,7 @@
 
 read_DLY <- function(project_path = NULL, apex_file = NULL){
   
-  fmt_APEXDLY <- tibble(Parameter = c('YEAR', 'MONTH', 'DAY', 'SRAD', 'TMAX', 'TMIN', 'PRCP', 'RH', 'WSPD'),
+  fmt_APEXDLY <- tibble(Parameter = c('YEAR', 'MONTH', 'DAY', 'SRAD', 'TMAX', 'TMIN', 'PRCP', 'RHUM', 'WIND'),
                         ColMin = c(3,7,11,15,21,27,33,39,45),
                         ColMax = c(6,10,14,20,26,32,38,44,50))
   

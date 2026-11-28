@@ -6,6 +6,8 @@ type: software
 authors:
   - family-names: "Moura Lima"
     given-names: "Edberto"
+    orcid: "https://orcid.org/0000-0002-8447-8460"
+    affiliation: "BAW Research, Petzenkirchen, Austria"
 repository-code: "https://github.com/EdbertoLima/apexr"
 url: "https://edbertolima.github.io/apexr/"
 license: MPL-2.0

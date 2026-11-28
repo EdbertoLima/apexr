@@ -1,0 +1,5 @@
+    APEX1501 synthetic example (values invented for tests)
+        #      ID    Y   M   D      CPNM       HUI       LAI        WS        NS        TS       REG      TMX
+        1     101 2020   5   1      WWHT    0.5000    2.0000    1.0000    0.9000    0.8000    0.8000   20.0000
+        1     101 2020   5   1      FLAX    0.0000    0.0000    0.0000    0.0000    0.0000    0.0000   20.0000
+        1     101 2020   5   2      WWHT    0.5100    2.1000    0.7000    1.0000    0.9000    0.7000   22.0000

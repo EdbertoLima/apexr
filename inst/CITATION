@@ -1,0 +1,10 @@
+bibentry(
+  bibtype = "Manual",
+  title   = "apexr: Set Up, Run and Calibrate the APEX Agro-Ecosystem Model from R",
+  author  = person("Edberto", "Moura Lima", comment = c(ORCID = "0000-0002-8447-8460")),
+  year    = "2026",
+  note    = "R package version 0.1.1",
+  url     = "https://edbertolima.github.io/apexr/",
+  textVersion = paste("Moura Lima, E. (2026). apexr: Set Up, Run and Calibrate the APEX Agro-Ecosystem Model",
+                      "from R. R package version 0.1.1. https://edbertolima.github.io/apexr/")
+)

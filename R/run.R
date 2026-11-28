@@ -189,6 +189,8 @@ uncertainParameters <- list(
                             cropcom = APEXInputs$gsa_method$sample_matrices$cropcomParms,
                             ccprojection = APEXInputs$gsa_method$sample_matrices$ccprojection,
                             block = APEXInputs$gsa_method$sample_matrices$block)
+# a run without a parameter sample has no parameter lists: treat them as empty (ncol() == 0)
+uncertainParameters <- lapply(uncertainParameters, function(x) if (is.null(x)) tibble::tibble() else x)
 
 definition_data <- APEXInputs$gsa_method$sample_matrices$definition
 

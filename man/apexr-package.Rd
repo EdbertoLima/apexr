@@ -38,17 +38,18 @@ See [apex_command()]. A native macOS/Linux build can be made with
 \seealso{
 Useful links:
 \itemize{
+  \item \url{https://edbertolima.github.io/apexr/}
   \item \url{https://github.com/EdbertoLima/apexr}
   \item Report bugs at \url{https://github.com/EdbertoLima/apexr/issues}
 }
 
 }
 \author{
-\strong{Maintainer}: Edberto Moura Lima \email{edberto.moura@gmail.com}
+\strong{Maintainer}: Edberto Moura Lima \email{edberto.moura@gmail.com} (\href{https://orcid.org/0000-0002-8447-8460}{ORCID}) (affiliation: BAW Research, Petzenkirchen, Austria)
 
 Authors:
 \itemize{
-  \item Edberto Moura Lima \email{edberto.moura@gmail.com}
+  \item Edberto Moura Lima \email{edberto.moura@gmail.com} (\href{https://orcid.org/0000-0002-8447-8460}{ORCID}) (affiliation: BAW Research, Petzenkirchen, Austria)
 }
 
 }

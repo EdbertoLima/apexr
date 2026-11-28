@@ -116,7 +116,7 @@ NULL
 #'
 #' @param project_path,apex_file Folder and file name to read.
 #' @param weather_df Data frame with `DATE`, `SRAD`, `TMAX`, `TMIN`, `PRCP`
-#'   (and optionally `RHUM`, `WSPD`).
+#'   (and optionally `RHUM`, `WIND`).
 #' @param file_name Output path.
 #' @param dateformat Format of `DATE` if character.
 #' @export

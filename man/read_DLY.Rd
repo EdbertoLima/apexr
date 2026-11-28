@@ -12,7 +12,7 @@ write_DLY(weather_df, file_name = NULL, dateformat = "\%m-\%d-\%Y")
 \item{project_path, apex_file}{Folder and file name to read.}
 
 \item{weather_df}{Data frame with `DATE`, `SRAD`, `TMAX`, `TMIN`, `PRCP`
-(and optionally `RHUM`, `WSPD`).}
+(and optionally `RHUM`, `WIND`).}
 
 \item{file_name}{Output path.}
 
