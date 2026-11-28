@@ -1,0 +1,15 @@
+pandoc: 3.8.3
+pkgdown: 2.2.1
+pkgdown_sha: ~
+articles:
+  apex_processes: apex_processes.html
+  apexr: apexr.html
+  benchmark_evaluation: benchmark_evaluation.html
+  check_and_calibrate: check_and_calibrate.html
+  executables_daily_climate: executables_daily_climate.html
+  par_sampl_calib: par_sampl_calib.html
+  par_sensitivity: par_sensitivity.html
+last_built: 2026-11-28T14:26Z
+urls:
+  reference: https://edbertolima.github.io/apexr/reference
+  article: https://edbertolima.github.io/apexr/articles
