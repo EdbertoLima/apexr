@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" font-family="Helvetica, Arial, sans-serif">
+  <title>apexr workflow</title>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#555"/></marker></defs>
+  <style>.b{fill:#f4f8f5;stroke:#2a6f4e;stroke-width:2;rx:8}.t{font-size:15px;font-weight:700;fill:#1b4a34}.s{font-size:12px;fill:#333}.e{fill:#fff7e6;stroke:#c98a1b;stroke-width:2}.l{stroke:#555;stroke-width:2;fill:none;marker-end:url(#a)}</style>
+  <rect class="b" x="10" y="40" width="150" height="110" rx="8"/>
+  <text class="t" x="85" y="68" text-anchor="middle">TxtInOut</text>
+  <text class="s" x="85" y="92" text-anchor="middle">APEXRUN, APEXCONT</text>
+  <text class="s" x="85" y="110" text-anchor="middle">PARM1501, SOL, OPC</text>
+  <text class="s" x="85" y="128" text-anchor="middle">CROPCOM, DLY ...</text>
+
+  <rect class="b" x="200" y="40" width="180" height="110" rx="8"/>
+  <text class="t" x="290" y="68" text-anchor="middle">apexr_editor$new()</text>
+  <text class="s" x="290" y="92" text-anchor="middle">setup_apex_folder()</text>
+  <text class="s" x="290" y="110" text-anchor="middle">update_APEXRUN/APEXCONT()</text>
+  <text class="s" x="290" y="128" text-anchor="middle">update_PRNT/PARM()</text>
+
+  <rect class="b" x="420" y="40" width="180" height="110" rx="8"/>
+  <text class="t" x="510" y="68" text-anchor="middle">Parameters</text>
+  <text class="s" x="510" y="92" text-anchor="middle">"label::PAR | FILE | change"</text>
+  <text class="s" x="510" y="110" text-anchor="middle">create_sample_matrices()</text>
+  <text class="s" x="510" y="128" text-anchor="middle">set_samples()</text>
+
+  <rect class="b" x="640" y="40" width="250" height="110" rx="8"/>
+  <text class="t" x="765" y="68" text-anchor="middle">RunAPEX()</text>
+  <text class="s" x="765" y="92" text-anchor="middle">one run per parameter row, in parallel</text>
+  <text class="s" x="765" y="110" text-anchor="middle">post_run hook, timeout</text>
+  <text class="s" x="765" y="128" text-anchor="middle">outputs/&lt;EXT&gt;/&lt;ASTN&gt;_&lt;k&gt;.&lt;EXT&gt; + SQLite</text>
+
+  <rect class="e" x="560" y="200" width="200" height="80" rx="8"/>
+  <text class="t" x="660" y="228" text-anchor="middle" style="fill:#8a5a00">APEX executable</text>
+  <text class="s" x="660" y="250" text-anchor="middle">official TAMU .exe, or native build</text>
+  <text class="s" x="660" y="268" text-anchor="middle">apex_command()</text>
+
+  <rect class="b" x="200" y="200" width="320" height="80" rx="8"/>
+  <text class="t" x="360" y="228" text-anchor="middle">Analysis</text>
+  <text class="s" x="360" y="250" text-anchor="middle">read_acy(), read_acn() + soc_by_depth(), read_dhs()</text>
+  <text class="s" x="360" y="268" text-anchor="middle">run_index(), benchmark_efficiency(), sensobol / sensitivity</text>
+
+  <path class="l" d="M160 95 H198"/><path class="l" d="M380 95 H418"/><path class="l" d="M600 95 H638"/>
+  <path class="l" d="M765 150 V175 H660 V198"/>
+  <path class="l" d="M765 150 V185 H522" style="display:none"/>
+  <path class="l" d="M640 150 C 600 180, 560 185, 522 232"/>
+</svg>

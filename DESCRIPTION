@@ -1,0 +1,46 @@
+Package: apexr
+Type: Package
+Title: Set Up, Run and Calibrate the APEX Agro-Ecosystem Model from R
+Version: 0.1.1
+Authors@R: person("Edberto", "Moura Lima", email = "edberto.moura@gmail.com",
+                  role = c("aut", "cre"))
+Description: R6 interface to the APEX1501 model (Agricultural Policy/Environmental
+    eXtender). Reads and writes the fixed-width APEX input files, changes
+    parameters (PARM1501, APEXCONT, SOILCOM, CROPCOM), builds Sobol, Morris and
+    Latin-hypercube samples, runs APEX in parallel, swaps in climate-projection
+    weather, and collects outputs into SQLite. Works with the official Windows
+    executable or a native gfortran build (build script in inst/fortran).
+License: MPL-2.0
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports:
+    R6,
+    dplyr,
+    tidyr,
+    purrr,
+    readr,
+    stringr,
+    tibble,
+    rlang,
+    magrittr,
+    lubridate,
+    DBI,
+    RSQLite,
+    processx,
+    parallel,
+    parallelly,
+    fs,
+    hydroGOF,
+    sensitivity,
+    sensobol,
+    lhs
+Suggests:
+    RODBC,
+    testthat (>= 3.0.0),
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr
+URL: https://edbertolima.github.io/apexr/, https://github.com/EdbertoLima/apexr
+BugReports: https://github.com/EdbertoLima/apexr/issues
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.1

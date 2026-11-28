@@ -1,0 +1,111 @@
+url: https://edbertolima.github.io/apexr/
+template:
+  bootstrap: 5
+  bootswatch: flatly
+  bslib:
+    primary: "#2a6f4e"
+    base_font: {google: "Source Sans 3"}
+    heading_font: {google: "Source Sans 3"}
+    code_font: {google: "JetBrains Mono"}
+
+navbar:
+  structure:
+    left:  [intro, guide, articles, reference, news]
+    right: [search, github]
+  components:
+    intro:
+      text: Get started
+      href: articles/apexr.html
+    guide:
+      text: Modelling guide
+      menu:
+      - text: How APEX simulates crops, water and carbon
+        href: articles/apex_processes.html
+      - text: "Checking and calibrating an APEX project: a step-by-step guide"
+        href: articles/check_and_calibrate.html
+      - text: Evaluating APEX with benchmark efficiencies
+        href: articles/benchmark_evaluation.html
+    articles:
+      text: Using apexr
+      menu:
+      - text: Parameter sampling and model calibration
+        href: articles/par_sampl_calib.html
+      - text: Parameter sensitivity analysis
+        href: articles/par_sensitivity.html
+      - text: APEX executables, daily outputs and climate runs
+        href: articles/executables_daily_climate.html
+    news:
+      text: Changelog
+      href: news/index.html
+    github:
+      icon: fa-github
+      href: https://github.com/EdbertoLima/apexr
+      aria-label: GitHub
+
+home:
+  title: "apexr: run and calibrate APEX from R"
+  description: R interface to the APEX1501 agro-ecosystem model - inputs, parameter sampling, parallel runs, outputs.
+  sidebar:
+    structure: [links, license, citation, authors, dev]
+
+articles:
+- title: Getting started
+  navbar: ~
+  contents:
+  - apexr
+- title: Modelling guide
+  desc: How APEX works, how to check and calibrate a project, and how to judge model skill.
+  navbar: ~
+  contents:
+  - apex_processes
+  - check_and_calibrate
+  - benchmark_evaluation
+- title: Using apexr
+  desc: Sampling, sensitivity analysis, executables, daily outputs and climate runs.
+  navbar: ~
+  contents:
+  - par_sampl_calib
+  - par_sensitivity
+  - executables_daily_climate
+
+reference:
+- title: Setting up and running APEX
+  desc: The R6 project editor and helpers to locate the executable and assign parameter rows to runs.
+  contents:
+  - apexr_editor
+  - apex_command
+  - set_samples
+- title: Parameters
+  desc: Column syntax for parameter changes and value ranges.
+  contents:
+  - format_apex_parameter
+  - extract_ranges
+- title: Reading outputs
+  desc: Annual crop yields, soil carbon and nitrogen by layer, daily soil water and temperature.
+  contents:
+  - read_acy
+  - read_acn
+  - soc_by_depth
+  - read_dhs
+  - run_index
+  - getApexTables
+- title: Model evaluation
+  contents:
+  - benchmark_efficiency
+  - compute_model_performance
+- title: APEX input files
+  desc: Read and write the fixed-width input files and daily weather.
+  contents:
+  - read_APEXFiles
+  - write_apex_files
+  - read_DLY
+  - load_structure
+  - apex_structures
+- title: Utilities
+  contents:
+  - clean.outputfiles
+  - paste-operators
+  - apexr-package
+
+news:
+  cran_dates: false
