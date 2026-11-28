@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use apexr, please cite it as below."
+title: "apexr: Set Up, Run and Calibrate the APEX Agro-Ecosystem Model from R"
+version: 0.1.1
+type: software
+authors:
+  - family-names: "Moura Lima"
+    given-names: "Edberto"
+repository-code: "https://github.com/EdbertoLima/apexr"
+url: "https://edbertolima.github.io/apexr/"
+license: MPL-2.0
+keywords: [APEX, agro-ecosystem model, calibration, sensitivity analysis, R]
