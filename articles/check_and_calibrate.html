@@ -371,7 +371,8 @@ measurements by depth</td>
 </tr>
 <tr class="odd">
 <td>N losses</td>
-<td>Leaching, mineralisation in <code>.ASA</code>
+<td>Leaching, mineralisation in <code>.ASA</code>;
+<code><a href="../reference/check_plausibility.html">check_plausibility()</a></code>
 </td>
 <td>Literature ranges for the soil and climate</td>
 </tr>
@@ -405,6 +406,79 @@ every run gave the same yield with no water or N stress. The yields were
 3.6 vs 7.6–8.3 t/ha observed, and 4.2 vs 5.6 t/ha observed. This points
 to a phenology limitation that calibrating wheat yield parameters cannot
 fix. It is reported as a limitation.</p>
+<div class="section level3">
+<h3 id="screen-the-run-with-plausibility-rules">Screen the run with plausibility rules<a class="anchor" aria-label="anchor" href="#screen-the-run-with-plausibility-rules"></a>
+</h3>
+<p><code><a href="../reference/check_plausibility.html">check_plausibility()</a></code> applies a fixed set of rules to a
+finished run, so that nothing in the list above is forgotten. The rules
+come from SWAT Check (White et al., 2014), a screening tool for SWAT,
+adapted to a field-scale APEX run. They cover the water partition, the
+nitrogen cycle, nitrogen losses and stress days. Each indicator is a
+long-term annual mean and is compared with a range;
+<code><a href="../reference/plausibility_rules.html">plausibility_rules()</a></code> returns the ranges so you can edit
+them.</p>
+<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">chk</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/check_plausibility.html">check_plausibility</a></span><span class="op">(</span><span class="st">"output/baseline/outputs/OUT/SITE1_1.OUT"</span>,</span>
+<span>                          sad <span class="op">=</span> <span class="st">"output/baseline/outputs/SAD/SITE1_1.SAD"</span>,   <span class="co"># daily water terms and CN</span></span>
+<span>                          acy <span class="op">=</span> <span class="st">"output/baseline/outputs/ACY/SITE1_1.ACY"</span><span class="op">)</span>   <span class="co"># stress days</span></span>
+<span><span class="fu">dplyr</span><span class="fu">::</span><span class="fu"><a href="https://dplyr.tidyverse.org/reference/filter.html" class="external-link">filter</a></span><span class="op">(</span><span class="va">chk</span>, <span class="va">status</span> <span class="op"><a href="https://rdrr.io/r/base/match.html" class="external-link">%in%</a></span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"low"</span>, <span class="st">"high"</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/attr.html" class="external-link">attr</a></span><span class="op">(</span><span class="va">chk</span>, <span class="st">"context"</span><span class="op">)</span>          <span class="co"># the annual totals the ratios are based on</span></span></code></pre></div>
+<p>The <code>.OUT</code> file must contain the N balance tables. The
+water indicators need the <code>.SAD</code> file (print it with
+<code>print_daily = TRUE</code>), and the stress indicators the
+<code>.ACY</code> file. The rules were written for watersheds. A flag is
+a reason to look, not a verdict. Some ranges are wide, and some do not
+fit every site: for example, nitrate leaching is often below 21 % of the
+fertiliser N in a dry climate.</p>
+<p><strong>Example.</strong> The calibrated plough run gave these flags
+(1996–2026 means):</p>
+<table class="table">
+<thead><tr class="header">
+<th>Indicator</th>
+<th>Value</th>
+<th>Range</th>
+<th>Status</th>
+</tr></thead>
+<tbody>
+<tr class="odd">
+<td>Nitrate in surface runoff</td>
+<td>36 kg N/ha/yr</td>
+<td>0.15–4.7</td>
+<td>high</td>
+</tr>
+<tr class="even">
+<td>Runoff N solubility ratio</td>
+<td>0.90</td>
+<td>0.10–0.85</td>
+<td>high</td>
+</tr>
+<tr class="odd">
+<td>Total N losses / fertiliser N</td>
+<td>0.57</td>
+<td>0.10–0.40</td>
+<td>high</td>
+</tr>
+<tr class="even">
+<td>Nitrate leaching / fertiliser N</td>
+<td>0.19</td>
+<td>0.21–0.38</td>
+<td>low</td>
+</tr>
+<tr class="odd">
+<td>Surface runoff / expected from CN</td>
+<td>0.19</td>
+<td>0.5–1.5</td>
+<td>low</td>
+</tr>
+</tbody>
+</table>
+<p>With only 19 mm of runoff per year, 36 kg of nitrate N in it means
+about 190 mg N/L, which is not plausible. The cause was an input:
+<code>P14</code>, the ratio of the nitrate concentration in runoff to
+that in percolating water (range 0.1–1), was at its maximum of 1.0 and
+had never been checked. The two “low” flags were accepted for a flat
+loess field in a dry climate.</p>
+</div>
 </div>
 <div class="section level2">
 <h2 id="step-3--measure-skill-against-simple-benchmarks">Step 3. Measure skill against simple benchmarks<a class="anchor" aria-label="anchor" href="#step-3--measure-skill-against-simple-benchmarks"></a>
@@ -483,7 +557,7 @@ years;</li>
 calibration</a>); - <code>soil</code>: a table with one row per block
 and that block’s measured soil values; - <code>make_hook()</code>: the
 extraction function defined in <a href="executables_daily_climate.html">APEX executables</a>.</p>
-<div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">apex</span><span class="op">$</span><span class="fu">create_sample_matrices</span><span class="op">(</span><span class="va">params</span>, gsa_method <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>method <span class="op">=</span> <span class="st">"SENSOBOL"</span>,</span>
 <span>  arguments <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>matrices <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"AB"</span><span class="op">)</span>, samplesize <span class="op">=</span> <span class="fl">128</span>, order <span class="op">=</span> <span class="st">"first"</span>, type <span class="op">=</span> <span class="st">"QRN"</span><span class="op">)</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="va">X</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/as.data.frame.html" class="external-link">as.data.frame</a></span><span class="op">(</span><span class="va">apex</span><span class="op">$</span><span class="va">globalInputs</span><span class="op">$</span><span class="va">sample_matrices</span><span class="op">$</span><span class="va">sampling_object</span><span class="op">$</span><span class="va">X</span><span class="op">)</span></span>
@@ -539,7 +613,7 @@ write all its files and still contain <code>NaN</code>. Re-run only the
 failed runs, and check that a re-run reproduces an original output
 exactly.</li>
 </ul>
-<div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">out_dir</span> <span class="op">&lt;-</span> <span class="st">"output/cal/outputs"</span></span>
 <span><span class="va">acy</span>  <span class="op">&lt;-</span> <span class="fu">fs</span><span class="fu">::</span><span class="fu"><a href="https://fs.r-lib.org/reference/dir_ls.html" class="external-link">dir_ls</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/file.path.html" class="external-link">file.path</a></span><span class="op">(</span><span class="va">out_dir</span>, <span class="st">"ACY"</span><span class="op">)</span>, glob <span class="op">=</span> <span class="st">"*.ACY"</span><span class="op">)</span></span>
 <span><span class="va">done</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/run_index.html">run_index</a></span><span class="op">(</span><span class="va">acy</span><span class="op">[</span><span class="fu">fs</span><span class="fu">::</span><span class="fu"><a href="https://fs.r-lib.org/reference/file_info.html" class="external-link">file_size</a></span><span class="op">(</span><span class="va">acy</span><span class="op">)</span> <span class="op">&gt;</span> <span class="fl">0</span><span class="op">]</span><span class="op">)</span></span>
@@ -623,7 +697,8 @@ generated-weather period documented</label></li>
 <li><label><input type="checkbox">CROPCOM S-curves strictly
 decreasing; observation units confirmed</label></li>
 <li><label><input type="checkbox">Baseline: no <code>NaN</code>; water
-balance closes; PET vs ET0; stresses and maturity plausible</label></li>
+balance closes; PET vs ET0; stresses and maturity plausible;
+<code><a href="../reference/check_plausibility.html">check_plausibility()</a></code> flags explained</label></li>
 <li><label><input type="checkbox">Benchmark efficiencies before
 calibration</label></li>
 <li><label><input type="checkbox">Parameters screened; ranges from the
@@ -657,6 +732,10 @@ Extension Center, Temple, TX.</p>
 Mehdi-Schulz, B. and Holzkämper, A. (2025). Pedotransfer functions
 versus model structure: what drives variance in agro-hydrological model
 results? <em>European Journal of Soil Science</em> 76(2): e70088. <a href="doi:10.1111/ejss.70088" class="uri">doi:10.1111/ejss.70088</a>.</p>
+<p>White, M.J., Harmel, R.D., Arnold, J.G. and Williams, J.R. (2014).
+SWAT Check: a screening tool to assist users in the identification of
+potential model application problems. <em>Journal of Environmental
+Quality</em> 43: 208–214. <a href="doi:10.2134/jeq2012.0039" class="uri">doi:10.2134/jeq2012.0039</a>.</p>
 <p>Williams, J.R., Izaurralde, R.C., Williams, C. and Steglich, E.M.
 (2023). <em>Agricultural Policy/Environmental eXtender Model,
 Theoretical Documentation, Version 1501</em>. Blackland Research and

@@ -296,6 +296,10 @@ planting operations, Pareto front of multi-objective calibrations.
   : Benchmark efficiency (skill score against a benchmark)
 - [`compute_model_performance()`](https://edbertolima.github.io/apexr/reference/compute_model_performance.md)
   : Model performance statistics
+- [`check_plausibility()`](https://edbertolima.github.io/apexr/reference/check_plausibility.md)
+  : Plausibility check of an APEX run (SWAT Check rules)
+- [`plausibility_rules()`](https://edbertolima.github.io/apexr/reference/plausibility_rules.md)
+  : Plausibility rules for an APEX run
 
 ## APEX input files
 

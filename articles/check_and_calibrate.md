@@ -161,7 +161,7 @@ apex$RunAPEX(save_outputs = TRUE, print_daily = TRUE, output_ext = c("ACY", "ACN
 | Stress days | `WS`, `NS`, `TS` in `.ACY` | Water stress in dry years, N stress where N was low |
 | Maturity | `HUSC` on the harvest line of `.OUT` (heat-unit index reached) | 1.0–1.2 (manual); below 1: PHU too large or harvest too early |
 | SOC | [`read_acn()`](https://edbertolima.github.io/apexr/reference/read_acn.md) + [`soc_by_depth()`](https://edbertolima.github.io/apexr/reference/soc_by_depth.md) vs measurements by depth | Right level and trend |
-| N losses | Leaching, mineralisation in `.ASA` | Literature ranges for the soil and climate |
+| N losses | Leaching, mineralisation in `.ASA`; [`check_plausibility()`](https://edbertolima.github.io/apexr/reference/check_plausibility.md) | Literature ranges for the soil and climate |
 
 ![Stacked bars of evapotranspiration, percolation and runoff for plough
 and no-till, default and calibrated, each summing close to the 515 mm
@@ -197,6 +197,52 @@ the same yield with no water or N stress. The yields were 3.6 vs 7.6–8.3
 t/ha observed, and 4.2 vs 5.6 t/ha observed. This points to a phenology
 limitation that calibrating wheat yield parameters cannot fix. It is
 reported as a limitation.
+
+### Screen the run with plausibility rules
+
+[`check_plausibility()`](https://edbertolima.github.io/apexr/reference/check_plausibility.md)
+applies a fixed set of rules to a finished run, so that nothing in the
+list above is forgotten. The rules come from SWAT Check (White et al.,
+2014), a screening tool for SWAT, adapted to a field-scale APEX run.
+They cover the water partition, the nitrogen cycle, nitrogen losses and
+stress days. Each indicator is a long-term annual mean and is compared
+with a range;
+[`plausibility_rules()`](https://edbertolima.github.io/apexr/reference/plausibility_rules.md)
+returns the ranges so you can edit them.
+
+``` r
+
+chk <- check_plausibility("output/baseline/outputs/OUT/SITE1_1.OUT",
+                          sad = "output/baseline/outputs/SAD/SITE1_1.SAD",   # daily water terms and CN
+                          acy = "output/baseline/outputs/ACY/SITE1_1.ACY")   # stress days
+dplyr::filter(chk, status %in% c("low", "high"))
+attr(chk, "context")          # the annual totals the ratios are based on
+```
+
+The `.OUT` file must contain the N balance tables. The water indicators
+need the `.SAD` file (print it with `print_daily = TRUE`), and the
+stress indicators the `.ACY` file. The rules were written for
+watersheds. A flag is a reason to look, not a verdict. Some ranges are
+wide, and some do not fit every site: for example, nitrate leaching is
+often below 21 % of the fertiliser N in a dry climate.
+
+**Example.** The calibrated plough run gave these flags (1996–2026
+means):
+
+| Indicator                         | Value         | Range     | Status |
+|-----------------------------------|---------------|-----------|--------|
+| Nitrate in surface runoff         | 36 kg N/ha/yr | 0.15–4.7  | high   |
+| Runoff N solubility ratio         | 0.90          | 0.10–0.85 | high   |
+| Total N losses / fertiliser N     | 0.57          | 0.10–0.40 | high   |
+| Nitrate leaching / fertiliser N   | 0.19          | 0.21–0.38 | low    |
+| Surface runoff / expected from CN | 0.19          | 0.5–1.5   | low    |
+
+With only 19 mm of runoff per year, 36 kg of nitrate N in it means about
+190 mg N/L, which is not plausible. The cause was an input: `P14`, the
+ratio of the nitrate concentration in runoff to that in percolating
+water (range 0.1–1), was at its maximum of 1.0 and had never been
+checked. The two “low” flags were accepted for a flat loess field in a
+dry climate.
 
 ## Step 3. Measure skill against simple benchmarks
 
@@ -413,7 +459,9 @@ Weather sources, bias correction and generated-weather period documented
 CROPCOM S-curves strictly decreasing; observation units confirmed
 
 Baseline: no `NaN`; water balance closes; PET vs ET0; stresses and
-maturity plausible
+maturity plausible;
+[`check_plausibility()`](https://edbertolima.github.io/apexr/reference/check_plausibility.md)
+flags explained
 
 Benchmark efficiencies before calibration
 
@@ -450,6 +498,11 @@ Mehdi-Schulz, B. and Holzkämper, A. (2025). Pedotransfer functions
 versus model structure: what drives variance in agro-hydrological model
 results? *European Journal of Soil Science* 76(2): e70088.
 <doi:10.1111/ejss.70088>.
+
+White, M.J., Harmel, R.D., Arnold, J.G. and Williams, J.R. (2014). SWAT
+Check: a screening tool to assist users in the identification of
+potential model application problems. *Journal of Environmental Quality*
+43: 208–214. <doi:10.2134/jeq2012.0039>.
 
 Williams, J.R., Izaurralde, R.C., Williams, C. and Steglich, E.M.
 (2023). *Agricultural Policy/Environmental eXtender Model, Theoretical

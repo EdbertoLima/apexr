@@ -2,6 +2,15 @@
 
 ## apexr 0.1.1 (development)
 
+- New
+  [`check_plausibility()`](https://edbertolima.github.io/apexr/reference/check_plausibility.md)
+  and
+  [`plausibility_rules()`](https://edbertolima.github.io/apexr/reference/plausibility_rules.md):
+  screens a finished run for an implausible water partition, nitrogen
+  cycle, nitrogen losses and crop stress, with the rule set of SWAT
+  Check (White et al.,
+  2014. adapted to field-scale APEX runs (`.OUT` N balance, `.SAD` daily
+        water terms, `.ACY` stress days).
 - New readers and plots:
   [`read_balance()`](https://edbertolima.github.io/apexr/reference/read_balance.md) +
   [`plot_balance()`](https://edbertolima.github.io/apexr/reference/plot_balance.md)
