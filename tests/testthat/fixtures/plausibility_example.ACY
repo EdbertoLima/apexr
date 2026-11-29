@@ -1,0 +1,4 @@
+    APEX1501 synthetic example (values invented for tests)
+      SA#      ID   YR  YR# CPNM    YLDG      YLDF      BIOM        WS        NS        PS        KS        TS        AS        SS
+        1     101 2020    1 WWHT      6.00      0.00     14.00     10.00      2.00      0.00      0.00     30.00      0.00      0.00
+        1     101 2021    2 CORN     10.00      0.00     20.00     20.00      4.00      0.00      0.00     10.00      0.00      0.00

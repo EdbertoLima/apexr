@@ -123,6 +123,8 @@ reference:
   contents:
   - benchmark_efficiency
   - compute_model_performance
+  - check_plausibility
+  - plausibility_rules
 - title: APEX input files
   desc: Read and write the fixed-width input files and daily weather.
   contents:

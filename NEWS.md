@@ -1,5 +1,8 @@
 # apexr 0.1.1 (development)
 
+* New `check_plausibility()` and `plausibility_rules()`: screens a finished run for an implausible water
+  partition, nitrogen cycle, nitrogen losses and crop stress, with the rule set of SWAT Check (White et al.,
+  2014) adapted to field-scale APEX runs (`.OUT` N balance, `.SAD` daily water terms, `.ACY` stress days).
 * New readers and plots: `read_balance()` + `plot_balance()` (water, N, C, P balances of `.OUT`), `read_sad()` +
   `plot_stress()` (daily crop stress), `plot_yields()`, `pareto_front()`, `compromise_set()`, `plot_pareto()`,
   `plot_dotty()`, `apexr_theme()`; heat units with `compute_phu()` and `check_phu()`. ggplot2 is now imported.
